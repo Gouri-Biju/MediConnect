@@ -1,0 +1,28 @@
+<center>
+    {%include 'Patient/publicheader.html'%}
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Vaccination Bookings</h1> <br><br>
+    <br><br>
+    <table class="table" border="1">
+    <tr>
+        <th>Vaccination</th>
+        <th>Category</th>
+        <th>Hospital Name</th>
+        <th>Total</th>
+        <th>Date and Time</th>
+        <th>status</th>
+    </tr>
+    {%for i in v%}
+    <tr>
+        <td>{{i.vaccination.vaccinations}}</td>
+        <td>{{i.category.Category}}</td>
+        <td>{{i.hospital.hname}}</td>
+        <td>{{i.total}}</td>
+        <td>{{i.date_time}}</td>
+       <td>{{i.status}}</td>
+    </tr>
+    {%endfor%}
+</table>
+</center>
+{%include 'footer.html'%}

@@ -1,0 +1,11 @@
+
+
+<h1>Medical Records</h1>
+
+
+{%for i in d%}
+<p>uploaded by: </p><p>{{i.uploaded_by}}</p>
+
+
+<iframe src="/static/media/{{i.file}}"  style="width: 100%; height: 100%;" frameborder="0"></iframe>
+{%endfor%}

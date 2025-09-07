@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      background-color: #075e54;
+      color: white;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      width: 100%;
+    }
+
+    .chat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+
+    .chat-list-item {
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      background-color: #ffffff;
+      border-bottom: 1px solid #ddd;
+      width: 100%;
+      transition: background-color 0.3s;
+    }
+
+    .chat-list-item:hover {
+      background-color: #474154; /* light gray shade */
+    }
+
+    .chat-link {
+      text-decoration: none;
+      color: #111; /* fixed text color */
+      font-size: 18px;
+      flex: 1;
+    }
+
+    .footer {
+      margin-top: auto;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  {% include 'Patient/publicheader.html' %}
+
+  <div class="chat-header">Chat</div>
+
+  <ul class="chat-list">
+    {% for i in m %}
+    <li class="chat-list-item">
+      <a href="pchat/{{ i.login.id }}" class="chat-link">{{ i.fname }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="footer">
+    {% include 'footer.html' %}
+  </div>
+
+</body>
+</html>

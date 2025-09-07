@@ -1,0 +1,56 @@
+<center>
+    {%include 'Patient/publicheader.html'%}
+<br><br><br><br><br>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Time Slot</title>
+</head>
+<body>
+    <h2>Select a Time Slot</h2>
+    <form method="post" action="/save_slot/{{ appointment_id }}/">
+        <select id="timeSlotDropdown" name="time_slot"></select>
+        <button   class="btn" type="submit" style="width: 500px;">Confirm Slot</button>
+    </form>
+
+    <script>
+        const start = "{{ start_time }}";
+        const end = "{{ end_time }}";
+        const bookedSlots = {{ booked_slots|safe }};
+
+        function generateSlots(start, end, interval) {
+            const slots = [];
+            let [sh, sm] = start.split(':').map(Number);
+            let [eh, em] = end.split(':').map(Number);
+
+            const startTime = new Date(0, 0, 0, sh, sm);
+            const endTime = new Date(0, 0, 0, eh, em);
+
+            while (startTime < endTime) {
+                const slotStart = startTime.toTimeString().slice(0,5);
+                startTime.setMinutes(startTime.getMinutes() + interval);
+                const slotEnd = startTime.toTimeString().slice(0,5);
+                const slot = `${slotStart} - ${slotEnd}`;
+                if (!bookedSlots.includes(slot)) {
+                    slots.push(slot);
+                }
+            }
+            return slots;
+        }
+
+        const dropdown = document.getElementById("timeSlotDropdown");
+        const slots = generateSlots(start, end, 15);
+        slots.forEach(slot => {
+            const option = document.createElement("option");
+            option.value = slot;
+            option.text = slot;
+            dropdown.add(option);
+        });
+    </script>
+</body>
+</html>
+<!-- Footer -->
+{%include 'footer.html'%}
+
+</center>

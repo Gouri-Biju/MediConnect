@@ -1,0 +1,106 @@
+<center>
+    {% include 'Hospital/hospitalheader.html'%}
+    {% if ed %}
+<br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Edit Vaccination Details</h1> <br><br>
+<form method="POST" onsubmit="validateVaccinationForm(event)">
+    <table>
+        <tr>
+            <td><label style="font-size: 20px;" for="vname">Name</label></td>
+            <td><input class="form-control" style="width:430px; height: 30px;" type="text" name="vname"
+                       value="{{ ed.vaccinations }}"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="count">Count</label></td>
+            <td><input class="form-control" style="width:430px; height: 30px;" type="text" name="count"
+                       value="{{ ed.count }}"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="rate">Rate</label></td>
+            <td><input class="form-control" style="width:430px; height: 30px;" type="text" name="rate"
+                       value="{{ ed.rate }}"></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input class="btn" type="submit" style="width: 500px;" name="edit" value="Update Vaccination"></td>
+        </tr>
+    </table>
+</form>
+{% else %}
+<br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Add New Vaccination Details</h1> <br><br>
+<form method="POST" onsubmit="validateVaccinationForm(event)">
+    <table>
+        <tr>
+            <td><label style="font-size: 20px;" for="vname">Name</label></td>
+            <td><input class="form-control" style="width:430px; height: 30px;" type="text" name="vname"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="count">Count</label></td>
+            <td><input class="form-control" style="width:430px; height: 30px;" type="text" name="count"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="rate">Rate</label></td>
+            <td><input class="form-control" style="width:430px; height: 30px;" type="text" name="rate"></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input class="btn" type="submit" style="width: 500px;" name="submit" value="Add Vaccination"></td>
+        </tr>
+    </table>
+</form>
+{% endif %}
+
+<!-- JavaScript Validation -->
+<script>
+function validateVaccinationForm(event) {
+    const form = event.target;
+    const vname = form.vname.value.trim();
+    const count = form.count.value.trim();
+    const rate = form.rate.value.trim();
+
+    if (!vname || !count || !rate) {
+        alert("All fields are required.");
+        event.preventDefault();
+        return false;
+    }
+
+    const countPattern = /^[1-9][0-9]*$/;
+    if (!countPattern.test(count)) {
+        alert("Count must be a positive integer.");
+        event.preventDefault();
+        return false;
+    }
+
+    const ratePattern = /^[+]?[0-9]*\.?[0-9]+$/;
+    if (!ratePattern.test(rate)) {
+        alert("Rate must be a positive number.");
+        event.preventDefault();
+        return false;
+    }
+}
+</script>
+
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Vaccination Details</h1> <br><br>
+    <table class="table" border="1">
+        <tr>
+            <th>Name</th>
+            <th>Count</th>
+            <th>Rate</th>
+            <th>Last updated on</th>
+        </tr>
+        {%for i in v%}
+        <tr>
+            <td>{{i.vaccinations}}</td>
+            <td>{{i.count}}</td>
+            <td>{{i.rate}}</td>
+            <td>{{i.date_time}}</td>
+            <td><a style="color: black;" href="vedit/{{i.id}}">Edit</a></td>
+            <td><a style="color: black;" href="vdelete/{{i.id}}">Delete</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+</center>
+{%include 'footer.html'%}

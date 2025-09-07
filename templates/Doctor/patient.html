@@ -1,0 +1,15 @@
+<center>
+{% include 'Doctor/doctorheader.html'%}
+        <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Patient Details</h1> <br><br>
+<table>
+        <tr><td>First Name</td><td>{{p.fname}}</td></tr>
+        <tr><td>Last Name</td> <td>{{p.lname}}</td></tr>  
+        <tr><td>Date of Birtd</td><td>{{p.dob}}</td></tr>
+        <tr><td>Gender</td><td>{{p.gender}}</td></tr>
+        <tr><td>Place</td><td>{{p.place}}</td></tr>
+        <tr><td>Phone</td><td>{{p.phone}}</td></tr>
+        <tr><td>Email</td><td>{{p.email}}</td></tr>
+</table>
+</center>{%include 'footer.html'%}

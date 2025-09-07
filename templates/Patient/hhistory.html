@@ -1,0 +1,25 @@
+<center>
+    {%include 'Patient/publicheader.html'%}
+<br><br><br><br><br>
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Bookings</h1> <br><br>
+    <br><br>
+<table class="table" border="1">
+    <tr>
+        <th>Booked at</th>
+        <th>Category</th>
+        <th>Home Nurse</th>
+        <th>Status</th>
+    </tr>
+    {%for i in h%}
+    <tr>
+        <td>{{i.date_time}}</td>
+        <td>{{i.category.Category}}</td>
+        <td>{{i.homenurse.fname}}</td>
+        <td>{{i.status}}</td>
+    </tr>
+    {%endfor%}
+</table>
+</center>
+{%include 'footer.html'%}

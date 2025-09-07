@@ -1,0 +1,50 @@
+<center>
+    {%include 'Patient/publicheader.html'%}
+    <br><br><br><br><br>
+
+    <center>
+        <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Check Appointment Status</h1> <br><br>
+    </center>
+    <table class="table" border="1">
+        <tr>
+            <th>Appointment Date</th>
+            <th>Doctor Name</th>
+            <th>Appointment Time</th>
+            <th>Status</th>
+            <th colspan="2">Uploaded Medical Records</th>
+            <th>Upload New Medical Record</th>
+            <th>Prescription</th>
+        </tr>
+        {%for i in a%}
+        <tr>
+            <td>{{i.appointment_date}}</td>
+            <td>{{i.doctor.fname}}</td>
+            <td>{{i.appointment_time}}</td>
+            <td>{{i.status}}</td>
+            <td>
+                <a style="color: black;" href="pdoc">Documents</a>
+            <td> 
+                <!-- filter using appointment id to each row through html -->
+                <form method="POST" enctype="multipart/form-data">
+                    <table>
+                        <tr>
+                            <td><input type="hidden" name="did" id="" value="{{i.doctor_id}}"></td>
+                            <td><input required type="file" name="mr" id=""></td>
+                            <td><input type="submit" name="submit" id=""></td>
+                        </tr>
+                    </table>
+                </form>
+            <td> {% if i.prescription %}
+                {{ i.prescription.prescription }}
+                {% else %}
+                <p>No prescription avalilable</p>
+                {%endif%}
+            </td>
+        </tr>
+        {%endfor%}
+    </table><!-- Footer -->
+    {%include 'footer.html'%}
+
+</center>

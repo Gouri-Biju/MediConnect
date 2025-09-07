@@ -1,0 +1,148 @@
+{% include 'Admin/adminheader.html'%}
+{%if ed%}
+<!-- Added after DOCTYPE -->
+<center>
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Edit Category</h1> <br><br>
+</center>
+<br><br>
+<center>
+<form method="POST" onsubmit="return validateForm();">
+    <table>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="cat">Category name</label>
+            </td>
+            <td>
+                <input type="text" name="cat" id="cat" value="{{ed.Category}}" style="width:300px; font-size: large; height: 30px;">
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="type">Type</label>
+            </td>
+            <td>
+                <select name="type" id="type">
+
+                    <option value="{{ed.type}}" selected disabled hidden>{{ed.type}}</option>
+                    <option value="HomeNurse">Home Nurse</option>
+                    <option value="Vaccination">Vaccination</option>
+                    <option value="Payment">Payment</option>
+                </select>
+            </td>
+        </tr>
+        <tr><td><br></td></tr>
+        <tr>
+            <td colspan="2">
+                <input class="btn" type="submit" name="edit" id="" style="width: 500px;">
+            </td>
+        </tr>
+    </table>
+</form>
+
+<script>
+function validateForm() {
+    var category = document.getElementById("cat").value.trim();
+    var type = document.getElementById("type").value;
+
+    if (category === "") {
+        alert("Please enter a category name.");
+        return false;
+    }
+
+    if (type === "") {
+        alert("Please select a type.");
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</center>
+<br><br><br><br><br><br>
+
+{%else%}
+<br><br><br>
+<center>
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Add New Category</h1> <br><br>
+</center>
+<br><br>
+<center>
+    <form method="POST" onsubmit="return validateForm();">
+    <table>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="cat">Category name</label>
+            </td>
+            <td>
+                <input type="text" name="cat" id="cat" style="width:300px; height: 30px;">
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="type">Type</label>
+            </td>
+            <td>
+                <select name="type" id="type">
+                    <option value="">-- Select Type --</option>
+                    <option value="HomeNurse">Home Nurse</option>
+                    <option value="Vaccination">Vaccination</option>
+                    <option value="Payment">Payment</option>
+                </select>
+            </td>
+        </tr>
+        <tr><td><br></td></tr>
+        <tr>
+            <td colspan="2">
+                <input class="btn" type="submit" name="submit" style="width: 500px;">
+            </td>
+        </tr>
+    </table>
+</form>
+
+<script>
+function validateForm() {
+    var cat = document.getElementById("cat").value.trim();
+    var type = document.getElementById("type").value;
+
+    if (cat === "") {
+        alert("Please enter a Category name.");
+        return false;
+    }
+
+    if (type === "") {
+        alert("Please select a Type.");
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+<br><br><br><br><br><br>
+</center>
+{%endif%}
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">View Category</h1> <br><br>
+<table class="table" style="font-size: large;" border="1">
+    <tr>
+        <th>Category Name</th>
+        <th>Type</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+    {%for i in c%}
+    <tr>
+        <td>{{i.Category}}</td>
+        <td>{{i.type}}</td>
+        <td><a style="color: black;" href="cedit/{{i.id}}">Click to Edit</a></td>
+        <td><a style="color: black;" href="cdelete/{{i.id}}">Click to Delete</a></td>
+        {%endfor%}
+    </tr>
+</table>
+{%include 'footer.html'%}

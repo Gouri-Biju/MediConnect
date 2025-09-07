@@ -1,0 +1,148 @@
+<center>
+{% include 'Hospital/hospitalheader.html'%}
+<br><br>
+
+    {%if eh%}
+    
+<br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Edit Doctor Details</h1> <br><br>
+<br><br>
+<form method="POST">
+    <table>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="fname">First Name</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="fname" id="" value="{{eh.fname}}"></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="lname">Last Name</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="lname" id="" value="{{eh.lname}}"></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="place">Place</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="place" id="" value="{{eh.place}}"></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="phone">Phone</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="phone" id="" value="{{eh.phone}}"></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="email">Email</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="email" id="" value="{{eh.email}}"></td>
+        </tr><tr>
+            <td>
+                <label style="font-size: 20px;" for="qualification">Qualification</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="qualification" id="" value="{{eh.qualification}}"></td>
+        </tr>
+        <tr>
+            <td><input   class="btn" type="submit" style="width: 500px;" name="Edit" id=""></td>
+        </tr>
+    </table>
+</form>
+{%else%}
+<br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Add Doctor</h1> <br><br>
+<br><br>
+
+<form method="POST">
+    <table>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="fname">First Name</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="fname" id=""></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="lname">Last Name</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="lname" id=""></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="place">Place</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="place" id=""></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="phone">Phone</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="phone" id=""></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="email">Email</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="email" id=""></td>
+        </tr><tr>
+            <td>
+                <label style="font-size: 20px;" for="qualification">Qualification</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="qualification" id=""></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="uname">Username</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="text" name="uname" id=""></td>
+        </tr>
+        <tr>
+            <td>
+                <label style="font-size: 20px;" for="pwd">Password</label>
+            </td>
+            <td><input class="form-control" style="width:370px ; height: 30px;" type="password" name="pwd" id=""></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input   class="btn" type="submit" style="width: 500px;" name="submit" id=""></td>
+        </tr>
+    </table>
+</form>
+{%endif%}
+<br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Manage Doctors</h1> <br><br>
+<table class="table" border="1">
+    <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Place</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Qualification</th>
+        <th>Edit-Details</th>
+        <th>Delete</th>
+        <th>Schedule</th>
+    </tr>
+    {% for i in d%}
+    <tr>
+        <td>{{i.fname}}</td>
+        <td>{{i.lname}}</td>
+        <td>{{i.place}}</td>
+        <td>{{i.phone}}</td>
+        <td>{{i.email}}</td>
+        <td>{{i.qualification}}</td>
+            <td><a style="color: black;" href="/dedit/{{i.id}}">Click to Edit</a></td>
+        <td><a style="color: black;" href="/ddelete/{{i.id}}">Click to Delete</a></td>
+         {% if i.scheduling %}
+            <td><p>{{i.scheduling.ftime}}-{{i.scheduling.ttimr}}</p><a style="color: black;" href="esh/{{i.scheduling.id}}">Click to Change</a></td>
+        {%else%}
+        <td><a style="color: black;" href="schedule/{{i.id}}">Schedule</a></td>
+        {%endif%}
+    </tr>
+    {%endfor%}
+</table>
+</center>
+{%include 'footer.html'%}

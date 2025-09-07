@@ -1,0 +1,60 @@
+<center>
+{% include 'Admin/adminheader.html'%}
+<style>
+  .force-btn {
+    background-color: #198754 !important;  /* Bootstrap btn-success green */
+    color: white !important;
+    border: none !important;
+    border-radius: 0.375rem !important;  /* Bootstrap default rounded */
+    padding: 0.375rem 0.75rem !important;
+    text-decoration: none !important;
+    display: inline-block;
+  }
+
+  .force-btn.reject {
+    background-color: #dc3545 !important;  /* Bootstrap btn-danger red */
+  }
+</style>
+
+<!-- Added after DOCTYPE -->
+     <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Hospitals</h1> <br><br>
+<br><br><br>
+<table class="table" border="1">
+    <tr>
+        <th>Hospital Name</th>
+        <th>Place</th>
+        <th>Landmark</th>
+        <th>Latitude</th>
+        <th>Longitude</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Doctors</th>
+        <th colspan="2"><center>Status</center></th>
+    </tr>
+    {% for i in h%}
+    <tr>
+        <td>{{i.hname}}</td>
+        <td>{{i.place}}</td>
+        <td>{{i.landmark}}</td>
+        <td>{{i.latitude}}</td>
+        <td>{{i.longitude}}</td>
+        <td>{{i.phone}}</td>
+        <td>{{i.email}}</td>
+        <td><a style="color: black;" href="hdoctorsview/{{i.id}}">Click to see Doctors</a></td>
+        {%if i.status == 'accepted'%}
+        <td>{{i.status}}</td>
+        <td><a class="force-btn reject" href="hreject/{{i.id}}">Reject</a></td>
+        {%else%}
+        <td><a class="force-btn" href="haccept/{{i.id}}">Accept</a></td>
+        <td>
+            <a class="force-btn reject"  href="hreject/{{i.id}}">Reject</a>
+        </td>
+        {%endif%}
+        <!-- <td><a href="hedit/{{i.id}}">Edit</a></td> -->    </tr>
+    {%endfor%}
+</table>
+{%include 'footer.html'%}
+
+</center>

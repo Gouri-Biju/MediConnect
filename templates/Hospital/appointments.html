@@ -1,0 +1,26 @@
+<center>
+{% include 'Hospital/hospitalheader.html'%}
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Appointments</h1> <br><br>
+    <br><br>
+    <table class="table" border="1">
+    <tr>
+        <th>Appointment Date</th>
+        <th>Doctor</th>
+        <th>Patient</th>
+        <th>Schedule</th>
+    </tr>
+    {%for i in a%}
+    <tr>
+        <td>{{i.appointment_date}}</td>
+        <td>{{i.doctor.fname}}</td>
+        <td>{{i.patient.fname}}</td>
+        <td><select name="sch" id="">
+            <option value="">8am-9am</option>
+        </select></td>
+    </tr>
+    {%endfor%}
+</table>
+</center>
+{%include 'footer.html'%}

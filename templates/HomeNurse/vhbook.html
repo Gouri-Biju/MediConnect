@@ -1,0 +1,34 @@
+<center>
+    {% include 'HomeNurse/hnheader.html'%}
+<br><br><br><br><br>
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Bookings</h1> <br><br>
+    <br><br>
+<table class="table" border="1">
+    <tr>
+        <th>DateTime</th>
+        <th>Category</th>
+        <th colspan="2">Patient</th>
+        <th>Status</th>
+        <th>Respond</th>
+        <th>Payment Details</th>
+    </tr>
+    {%for i in nb%}
+    <tr>
+        <td>{{i.date_time}}</td>
+        <td>{{i.category.Category}}</td>
+        <td>{{i.patient.fname}}</td>
+                <td><a href="npdetails/{{i.patient_id}}">Patient Details</a></td>
+        <td>{{i.status}}</td>
+        {%if i.status == 'booked' %}
+        <td><p><a style="color: black;" href="naccept/{{i.id}}">Accept</a></p><p><a style="color: black;" href="nreject/{{i.id}}">Reject</a></p></td>
+        {%else%}
+        <td>{{i.status}}</td>
+        {%endif%}
+        <td>on progress</td>
+    </tr>
+    {%endfor%}
+</table>
+</center>
+{%include 'footer.html'%}

@@ -1,0 +1,29 @@
+<center>
+    {%include 'Patient/publicheader.html'%}
+<br><br><br><br><br>
+
+ <br><br><br><br><br>
+
+    <br><br><br><br><br>
+
+    <br><br><br><br><br>
+
+    <h1>Book Home Nurse</h1> <br><br>
+<form method="POST">
+    <table>
+        <tr>
+            <td><label style="font-size: 20px;" for="cat">Category</label></td>
+        <td><select name="cat" id="">
+            {%for i in c%}
+            <option value="{{i.id}}">{{i.Category}}</option>
+            {%endfor%}
+        </select></td>
+        </tr>
+        <tr>
+            <td><input   class="btn" type="submit" style="width: 500px;" name="submit" id=""></td>
+        </tr>
+    </table>
+</form><!-- Footer -->
+{%include 'footer.html'%}
+
+</center>

@@ -1,0 +1,29 @@
+<center>
+    {%include 'Patient/publicheader.html'%}
+    <br><br><br><br><br>
+<a style="color: black;" href="vhistory">Check status</a>
+<center>
+<br><br><br><br><br>
+
+    <h1   data-animation="fadeInUp" data-delay=".3s">Vaccinations</h1> <br><br></center>
+<table class="table" border="1">
+        <tr>
+            <th>Name</th>
+            <th>Count</th>
+            <th>Rate</th>
+            <th>Last updated on</th>
+            <th>Book</th>
+        </tr>
+        {%for i in v%}
+        <tr>
+            <td>{{i.vaccinations}}</td>
+            <td>{{i.count}}</td>
+            <td>{{i.rate}}</td>
+            <td>{{i.date_time}}</td>
+            <td><a style="color: black;" href="vbook/{{i.id}}">Book</a></td>
+        </tr>
+        {%endfor%}
+    </table><!-- Footer -->
+{%include 'footer.html'%}
+
+</center>

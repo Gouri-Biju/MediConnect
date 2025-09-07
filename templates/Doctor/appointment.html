@@ -1,0 +1,147 @@
+<center>
+    {% include 'Doctor/doctorheader.html'%}
+    <br><br><br><br><br>
+
+    <h1 class="page-title" data-animation="fadeInUp" data-delay=".3s">Appointments</h1> 
+    <br><br><br><br>
+
+    <table class="appointments-table" border="1">
+        <thead>
+            <tr>
+                <th>Appointment Date</th>
+                <th colspan="2">Patient</th>
+                <th>Current Status</th>
+                <th>Update Status</th>
+                <th>Add Prescription</th>
+                <th colspan="2">Uploaded Medical Records</th>
+                <th>Upload New Medical Record</th>
+                <th>Chat</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in a %}
+            <tr>
+                <td>{{ i.appointment_date }}</td>
+                <td>{{ i.patient.fname }}</td>
+                <td><a class="details-link" href="pdetails/{{ i.id }}">Click to see Patient Details</a></td>
+                <td>{{ i.status }}</td>
+                <td>
+                    <form method="POST" class="status-form">
+                        <input type="hidden" name="aid" value="{{ i.id }}">
+                        <input required type="text" name="s" class="form-control status-input">
+                        <input type="submit" name="submit" value="Submit" class="form-submit">
+                    </form>
+                </td>
+                <td>
+                    {% if i.prescription %}
+                        {{ i.prescription.prescription }}
+                    {% else %}
+                    <form method="POST" class="prescription-form">
+                        <input type="hidden" name="aid" value="{{ i.id }}">
+                        <textarea required name="pre" class="form-control prescription-textarea"></textarea>
+                        <input type="submit" name="prescription" value="Submit" class="form-submit">
+                    </form>
+                    {% endif %}
+                </td>
+                <td>
+                    <a style="color: black;" href="ddoc/{{i.patient_id}}">Document</a>
+                </td>
+                <td colspan="2">
+                    <form method="POST" enctype="multipart/form-data" class="upload-form">
+                        <input type="hidden" name="pid" value="{{ i.patient_id }}">
+                        <input required type="file" name="mr">
+                        <input type="submit" name="mr" class="form-submit">
+                    </form>
+                </td>
+                <td><a class="chat-link" href="dchat/{{ i.patient.login_id }}">Click to Chat</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</center>
+{% include 'footer.html' %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    .page-title {
+        font-size: 36px;
+        color: #2c3e50;
+        margin-top: 30px;
+    }
+
+    .appointments-table {
+        width: 90%;
+        margin: auto;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .appointments-table th, .appointments-table td {
+        padding: 12px 15px;
+        text-align: center;
+        border: 1px solid #ddd;
+    }
+
+    .appointments-table th {
+        background-color: #3498db;
+        color: #fff;
+    }
+
+    .appointments-table tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    .form-control {
+        padding: 5px;
+        margin: 5px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .status-input {
+        width: 180px;
+        height: 30px;
+    }
+
+    .prescription-textarea {
+        width: 250px;
+        height: 100px;
+    }
+
+    .form-submit {
+        background-color: #2980b9;
+        color: white;
+        padding: 6px 12px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+
+    .form-submit:hover {
+        background-color: #1c5980;
+    }
+
+    .details-link,
+    .chat-link {
+        color: #2980b9;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .details-link:hover,
+    .chat-link:hover {
+        text-decoration: underline;
+    }
+
+    .upload-form input[type="file"] {
+        margin-bottom: 5px;
+    }
+</style>
+

@@ -1,0 +1,62 @@
+<center>
+    {% include 'Doctor/doctorheader.html'%}
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Appointments</h1> <br><br>
+    <br><br>
+    <table class="table" border="1">
+        <tr>
+            <th>Appointment Date</th>
+            <th colspan="2">Patient</th>
+            <th>Current Status</th>
+            <th>Update Status</th>
+            <th>Add Prescription</th>
+            <th colspan="2">Uploaded Medical Records</th>
+            <th>Upload New Medical Record</th>
+            <th>Chat</th>
+        </tr>
+        {%for i in a%}
+        <tr>
+            <td>{{i.appointment_date}}</td>
+            <td>{{i.patient.fname}}</td>
+            <td><a style="color: black;" href="pdetails/{{i.id}}">Click to see Patient Details</a></td>
+            <td>{{i.status}}</td>
+            <td>
+                <form method="POST">
+                    <input class="form-control" style="width:100px ; height: 30px;" type="hidden" name="aid" id=""
+                        value="{{i.id}}">
+                    <input required class="form-control" style="width:200px ; height: 30px;" type="text" name="s" id="">
+                    <input class="" type="submit" style="width: 100px; height: auto;" name="submit" id=""
+                        value="submit">
+                </form>
+            </td>
+            <td>
+                {% if i.prescription %}
+                {{ i.prescription.prescription }}
+                {% else %}
+                <form method="POST">
+                    <input class="form-control" style="width:300px ; height: 30px;" type="hidden" name="aid" id=""
+                        value="{{i.id}}">
+                    <textarea required class="form-control" style="width:250px ; height: 100px;" type="text" name="pre"
+                        id=""></textarea>
+                    <input class="" type="submit" style="width: 100px;" name="prescription" id="" value="submit">
+                </form>
+            </td>
+            {% endif %}
+            <td>
+                <form method="POST" enctype="multipart/form-data">
+                    <table>
+                        <tr>
+                            <td><input type="hidden" name="pid" id="" value="{{i.patient_id}}"></td>
+                            <td><input required type="file" name="mr" id=""></td>
+                           <td> <br></td>
+                            <td><input type="submit" name="mr" id=""></td>
+                        </tr>
+                    </table>
+                </form>
+            </td>
+            <td><a style="color: black;" href="dchat/{{i.patient.login_id}}">Click to Chat</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+</center>{%include 'footer.html'%}

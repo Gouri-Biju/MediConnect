@@ -1,0 +1,41 @@
+{%include 'publicheader.html'%}
+<center>
+    <br><br><br><br>
+    <br><br><br><br><br>
+
+    <h1 data-animation="fadeInUp" data-delay=".3s">Login</h1> <br><br>
+    <br><br><br><br>
+
+    <table>
+        <form class="form" method="POST">
+            <tr>
+                <td> <label style="font-size: 20px;" for="uname">Username</label>
+                </td>
+
+                <td>
+                    <input required class="form-control" type="text" name="uname" style="height:50px; width:500px;">
+
+                </td>
+            </tr>
+            <tr>
+                <td><br><br></td>
+            </tr>
+            <tr>
+                <td>
+                    <label style="font-size: 20px;" for="pwd">Password</label>
+                </td>
+                <td>
+                    <input required class="form-control" type="password" name="pwd" id="" style="height:50px; width:500px;">
+                </td>
+                            </tr>
+                            <tr><td><br><br><br></td></tr>
+            <tr>
+                <td colspan="2">
+                    <center><input class="btn" type="submit" name="submit" id="" style="width: 604px;"></center>
+                </td>
+
+            </tr>
+        </form>
+    </table>
+</center>
+{%include 'footer.html'%}

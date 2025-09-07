@@ -1,0 +1,104 @@
+<center>
+    {%include 'publicheader.html'%}
+<br><br><br><br><br>
+
+    <h1>Patient Registration</h1> <br><br>
+<form method="POST" onsubmit="return validateUserForm(event)">
+    <table>
+        <tr>
+            <td><label style="font-size: 20px;" for="fname">First Name</label></td>
+            <td><input class="form-control" style="width:300px; height: 30px;" type="text" name="fname" id="fname"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="lname">Last Name</label></td>
+            <td><input class="form-control" style="width:300px; height: 30px;" type="text" name="lname" id="lname"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="dob">DOB</label></td>
+            <td><input class="form-control" style="width:300px; height: 30px;" type="date" name="dob" id="dob"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="gender">Gender</label></td>
+            <td>
+                <select name="gender" id="gender" class="form-control" style="width:300px; height: 30px;">
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="place">Place</label></td>
+            <td><input class="form-control" style="width:300px; height: 30px;" type="text" name="place" id="place"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="phone">Phone</label></td>
+            <td><input class="form-control" style="width:300px; height: 30px;" type="text" name="phone" id="phone"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="email">Email</label></td>
+            <td><input class="form-control" style="width:300px; height: 30px;" type="text" name="email" id="email"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="uname">Username</label></td>
+            <td><input class="form-control" style="width:300px; height: 30px;" type="text" name="uname" id="uname"></td>
+        </tr>
+        <tr>
+            <td><label style="font-size: 20px;" for="pwd">Password</label></td>
+            <td><input class="form-control" style="width:300px; height: 30px;" type="password" name="pwd" id="pwd"></td>
+        </tr>
+        <tr>
+            <td colspan="2"><input class="btn" type="submit" style="width: 500px;" name="submit" value="Submit"></td>
+        </tr>
+    </table>
+</form>
+
+<!-- JavaScript Form Validation -->
+<script>
+function validateUserForm(event) {
+    const form = event.target;
+
+    const fname = form.fname.value.trim();
+    const lname = form.lname.value.trim();
+    const dob = form.dob.value;
+    const gender = form.gender.value;
+    const place = form.place.value.trim();
+    const phone = form.phone.value.trim();
+    const email = form.email.value.trim();
+    const uname = form.uname.value.trim();
+    const pwd = form.pwd.value;
+
+    if (!fname || !lname || !dob || !gender || !place || !phone || !email || !uname || !pwd) {
+        alert("All fields are required.");
+        event.preventDefault();
+        return false;
+    }
+
+    const phonePattern = /^[0-9]{10}$/;
+    if (!phonePattern.test(phone)) {
+        alert("Phone number must be exactly 10 digits.");
+        event.preventDefault();
+        return false;
+    }
+
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailPattern.test(email)) {
+    alert("Invalid email format.");
+    event.preventDefault();
+    return false;
+}
+
+const pwdPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{6,}$/;
+if (!pwdPattern.test(pwd)) {
+    alert("Password must include:\n- One uppercase letter\n- One lowercase letter\n- One digit\n- One special character\n- Minimum 6 characters");
+    event.preventDefault();
+    return false;
+}
+
+    return true;
+}
+</script>
+<!-- Footer -->
+{%include 'footer.html'%}
+
+</center>

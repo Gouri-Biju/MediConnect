@@ -1,0 +1,30 @@
+<center>
+    {%include 'Patient/publicheader.html'%}
+    <br><br><br><br><br>
+
+<center>
+<br><br><br><br><br>
+
+    <h1   data-animation="fadeInUp" data-delay=".3s">Complaints</h1> <br><br></center>
+<center><form method="POST">
+        <textarea required type="text" name="co" id="" style="height: 160px; width: 500px;"></textarea><br>
+        <input    class="btn" type="submit" style="width: 500px;" name="submit" id="" value="Send" style="width: 500px;">
+        </form></center>
+        <br><br><br><br>
+<table class="table" border="1">
+    <tr>
+        <th>DateTime</th>
+        <th>Complaint</th>
+        <th>Reply</th>
+    </tr>
+    {%for i in c%}
+    <tr>
+        <td>{{i.date_time}}</td>
+        <td>{{i.complaint}}</td>
+        <td>{{i.reply}}</td>
+    </tr>
+    {%endfor%}
+</table><!-- Footer -->
+{%include 'footer.html'%}
+
+</center>

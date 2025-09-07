@@ -1,0 +1,29 @@
+<center>
+    {%include 'Patient/publicheader.html'%}
+<br><br><br><br><br>
+<br><br><br><br><br>
+
+    <h1   data-animation="fadeInUp" data-delay=".3s">Doctor Details</h1> <br><br> <br><br>
+<table class="table" border="1">
+    <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Qualification</th>
+        <th>Hospital</th>
+        <th>Book an Appointment</th>
+    </tr>
+    {% for i in d%}
+    <tr>
+        <td>{{i.fname}}</td>
+        <td>{{i.lname}}</td>
+        <td>{{i.email}}</td>
+        <td>{{i.qualification}}</td>
+        <td>{{i.hospital.hname}}</td>
+        <td><a style="color: black;" href="/dbook/{{i.id}}">Book an Appointment</a></td>
+    </tr>
+    {%endfor%}
+</table><!-- Footer -->
+{%include 'footer.html'%}
+
+</center>
